@@ -1,0 +1,13 @@
+{
+  // Static portfolio served by the existing "ahmad" Worker (assets only, no code).
+  "name": "ahmad",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public"
+  },
+  // Keep the routes that already exist in Cloudflare so a deploy never detaches the domain.
+  "routes": [
+    { "pattern": "ahmadkisswani.site", "custom_domain": true },
+    { "pattern": "*.ahmadkisswani.site/*", "zone_name": "ahmadkisswani.site" }
+  ]
+}
