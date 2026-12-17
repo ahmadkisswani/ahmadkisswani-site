@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check required files
+        run: |
+          for f in public/index.html public/styles.css public/script.js public/ahmad-portrait.jpeg; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9 --rule "no-inline-style:off" public/index.html || echo "::warning::HTML validation found issues (not blocking)"
+
+      - name: Validate Cloudflare config (dry run, no deploy)
+        run: npx --yes wrangler@4 deploy --dry-run
