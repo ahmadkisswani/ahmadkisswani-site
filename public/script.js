@@ -10,3 +10,15 @@ copyButton?.addEventListener('click', async () => {
     copyStatus.textContent = 'Select the title above to copy it.';
   }
 });
+
+// Project slider: arrow buttons scroll one card at a time.
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+  const track = slider.querySelector('.project-track');
+  slider.querySelectorAll('[data-dir]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const card = track.querySelector('.project-card');
+      const step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth;
+      track.scrollBy({ left: step * Number(button.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
