@@ -17,3 +17,6 @@ Build settings in Cloudflare: build command empty, deploy command `npx wrangler 
 ```bash
 npx wrangler dev
 ```
+
+## CI
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and PR: required-file check, HTML validation (warning only) and a `wrangler deploy --dry-run` config check. Deployment itself is done by Cloudflare Workers Builds.
