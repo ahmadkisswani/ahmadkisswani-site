@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eat With Me — case study | Ahmad Kisswani</title>
+  <meta name="description" content="How Eat With Me works: a team-lunch platform on Cloudflare Workers with Durable Objects, a server-side secure roulette and an audited payment ledger. Case study by Ahmad Kisswani.">
+  <meta name="author" content="Ahmad Mohammed Abd Alwhb">
+  <link rel="canonical" href="https://ahmadkisswani.site/projects/eat-with-me.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Eat With Me — case study">
+  <meta property="og:description" content="Durable Objects, a server-side secure roulette and money stored as integer fils.">
+  <meta property="og:url" content="https://ahmadkisswani.site/projects/eat-with-me.html">
+  <meta name="theme-color" content="#ece5db">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23131313'/%3E%3Cpath d='M17 46 29 17h7l12 29h-8l-2-6H27l-2 6h-8Zm12-13h7l-3.5-9L29 33Z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell" id="top">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Ahmad home">AM.</a>
+      <nav aria-label="Case study navigation">
+        <a href="/#work">← All projects</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#decisions">Key decisions</a>
+        <a href="#quality">Quality</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="theme-toggle__knob" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="story">
+      <section class="story-hero">
+        <p class="kicker">Case study · Full-stack on Cloudflare · 2026</p>
+        <h1>Eat With Me</h1>
+        <p class="lead">A team-lunch platform where everyone suggests a place, the server spins a fair roulette, the table builds one shared order, and a coordinator settles the bill with an audited payment record.</p>
+        <ul class="story-facts">
+          <li><span>Role</span>Design, backend, frontend, testing and deployment</li>
+          <li><span>Stack</span>TypeScript · Hono · Cloudflare Workers · D1 · Durable Objects · React</li>
+          <li><span>Environments</span>Staging and production, each with its own database</li>
+        </ul>
+        <div class="card-links">
+          <a class="repo-link" href="https://eat-with-me-frontend.ahmadkisswanisite.workers.dev" target="_blank" rel="noopener noreferrer">Open the live app ↗</a>
+        </div>
+      </section>
+
+      <section class="section story-block">
+        <div class="section-title"><p>01 / The problem</p><h2>Lunch for ten,<br>without the chaos.</h2></div>
+        <div class="story-text">
+          <p>Team lunches usually happen in a chat thread: ten opinions, nobody decides, someone forgets their order, and at the end nobody knows who has paid. I wanted one place where a team can plan, decide fairly, order together and settle up — with a record everyone can trust.</p>
+          <p>Two things had to be true from the start: <strong>the choice must be fair</strong> (nobody can rig the roulette from their browser) and <strong>the money must be exact</strong> (every fils accounted for, every change traceable).</p>
+        </div>
+      </section>
+
+      <section class="section story-block" id="architecture">
+        <div class="section-title"><p>02 / Architecture</p><h2>Small pieces,<br>clear jobs.</h2></div>
+        <figure class="story-figure">
+          <img src="../img/eat-with-me.svg" alt="Architecture: React SPA calls a Hono API on Cloudflare Workers, which uses D1 and two Durable Objects" width="600" height="320">
+          <figcaption>The API owns every rule. D1 is the source of truth. Durable Objects only handle ordering and live fan-out.</figcaption>
+        </figure>
+        <div class="story-text">
+          <p><strong>Hono API on Workers</strong> handles authentication, validation (Zod), permissions and business rules. Every request passes through the same pipeline: request ID and security headers, CORS allow-list, CSRF check, session lookup, per-user rate limits, idempotency, then the handler with a D1 transaction and an audit row.</p>
+          <p><strong>D1</strong> stores users, teams, sessions, orders, payments and audit logs. <strong>LunchSession</strong> (one Durable Object per session) serialises spins, keeps the live event log and broadcasts to every connected socket. <strong>NotificationInbox</strong> (one per member) delivers in-app notifications.</p>
+          <p>The frontend and backend are fully independent projects, each with its own build, tests and deployment.</p>
+        </div>
+      </section>
+
+      <section class="section story-block" id="decisions">
+        <div class="section-title"><p>03 / Key decisions</p><h2>Where it had<br>to be right.</h2></div>
+        <div class="decision-list">
+          <article>
+            <h3>Money is integers, never floats</h3>
+            <p>Every amount is stored as integer <em>fils</em> (1 JOD = 1000 fils). Payment amounts are recomputed on the server from line items; a coordinator adjustment is stored separately with a required reason, so every number shows how it was reached.</p>
+          </article>
+          <article>
+            <h3>The server picks the winner</h3>
+            <p>The roulette runs inside the session's Durable Object: one spin at a time, a rejection-sampled draw from <code>crypto.getRandomValues</code>, and a pre-computed rotation so every browser animates to the same place. The browser only animates — it can't influence the result.</p>
+          </article>
+          <article>
+            <h3>No silent overwrites</h3>
+            <p>Orders carry a version number; an edit based on an old version is rejected. Write requests accept an <code>Idempotency-Key</code>, so a retried request replays the stored response instead of acting twice.</p>
+          </article>
+          <article>
+            <h3>Live, and safe to reconnect</h3>
+            <p>Each session has one push-only WebSocket. On connect it sends the authoritative snapshot; a reconnecting client sends the last event number it saw and receives exactly what it missed.</p>
+          </article>
+        </div>
+        <figure class="story-figure">
+          <img src="../img/eat-with-me-spin.svg" alt="Sequence: the browser asks to spin, the Worker checks permissions, the Durable Object picks a secure random winner and broadcasts the events" width="600" height="320" loading="lazy">
+          <figcaption>The spin protocol: one writer, one source of randomness, the same result on every screen.</figcaption>
+        </figure>
+        <figure class="story-figure">
+          <img src="../img/eat-with-me-states.svg" alt="State machine: planning, ordering, locked, completed, or cancelled" width="600" height="320" loading="lazy">
+          <figcaption>Every session follows one state machine, and payment states are set only by the server.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section story-block" id="quality">
+        <div class="section-title"><p>04 / Quality</p><h2>Tested like<br>it handles money.</h2></div>
+        <div class="story-text">
+          <ul class="story-checks">
+            <li><strong>Backend integration tests</strong> for auth, teams, sessions and WebSockets.</li>
+            <li><strong>Frontend</strong> type-checking, linting and unit tests.</li>
+            <li><strong>End to end with Playwright:</strong> a ten-step lunch with three participants.</li>
+            <li><strong>CI on every push:</strong> backend, frontend and end-to-end jobs must all pass.</li>
+            <li><strong>Docs:</strong> architecture, database, API, WebSocket contracts, auth, deployment, and backup &amp; recovery drills.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section story-block">
+        <div class="section-title"><p>05 / Next</p><h2>What I’d<br>do next.</h2></div>
+        <div class="story-text">
+          <p>Automatic deploys from GitHub for both environments, a custom domain, and an integration with the Click payment API once the manual ledger has proven itself — keeping the same rule that the server alone decides payment status.</p>
+          <p><a class="repo-link" href="/#work">← Back to all projects</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Ahmad Mohammed Abd Alwhb (Ahmad Kisswani)</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

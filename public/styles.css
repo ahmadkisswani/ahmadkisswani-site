@@ -680,3 +680,68 @@ footer a { color: var(--ink); text-decoration: none; }
   .theme-toggle__knob,
   .theme-toggle svg { transition: none; }
 }
+
+/* 7. Case study pages --------------------------------------------------- */
+.card-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+
+.story-hero { max-width: 860px; padding: 82px 0 72px; }
+.story-hero h1 {
+  margin: 0;
+  font: 700 clamp(3rem, 7vw, 6.2rem)/.94 var(--font-display);
+  letter-spacing: -.065em;
+}
+.story-hero .lead { max-width: 700px; margin: 30px 0 28px; font-size: 20px; line-height: 1.45; }
+
+.story-facts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.story-facts span {
+  display: inline-block;
+  min-width: 120px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.story-text { max-width: 760px; margin-left: auto; }
+.story-text p { margin: 0 0 18px; color: var(--muted); }
+.story-text strong { color: var(--ink); font-weight: 600; }
+
+.story-figure {
+  max-width: 900px;
+  margin: 0 auto 44px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+.story-figure img { display: block; width: 100%; height: auto; background: var(--diagram-bg); }
+.story-figure figcaption { padding: 14px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+:root[data-theme="dark"] .story-figure img { filter: brightness(.9); }
+
+.decision-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 42px;
+  margin-bottom: 48px;
+  border-top: 1px solid var(--ink);
+}
+.decision-list article { padding: 30px 0; border-bottom: 1px solid var(--line); }
+.decision-list h3 { margin: 0 0 12px; font: 600 22px/1.15 var(--font-display); }
+.decision-list p { margin: 0; color: var(--muted); }
+.decision-list code { font-size: .9em; }
+
+.story-checks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.story-checks li { padding-left: 26px; position: relative; color: var(--muted); }
+.story-checks li::before { content: "✓"; position: absolute; left: 0; color: var(--ink); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .story-text { margin-left: 0; }
+  .decision-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .story-hero { padding: 54px 0 48px; }
+  .story-hero .lead { font-size: 18px; }
+  .story-facts span { display: block; min-width: 0; margin-bottom: 2px; }
+  .decision-list h3 { font-size: 19px; }
+}
