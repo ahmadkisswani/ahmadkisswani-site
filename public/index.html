@@ -153,51 +153,61 @@
           <p>02 / Selected work</p>
           <h2>Systems built for<br>real-world pressure.</h2>
         </div>
-        <div class="work-list">
-          <article>
-            <span>FinTech integration</span>
-            <h3>Visa Direct Payout Integration</h3>
-            <p>Validation, payouts, FX, balance, and webhook APIs secured with mutual TLS and message-level encryption.</p>
-            <ul>
-              <li>Java</li>
-              <li>REST APIs</li>
-              <li>mTLS</li>
-              <li>Webhooks</li>
-            </ul>
-          </article>
-          <article>
-            <span>Distributed systems</span>
-            <h3>Event-Driven Commerce</h3>
-            <p>Order, payment, inventory, notification, authentication, and gateway services connected through Kafka.</p>
-            <ul>
-              <li>Spring Boot</li>
-              <li>Kafka</li>
-              <li>Docker</li>
-              <li>PostgreSQL</li>
-            </ul>
-          </article>
-          <article>
-            <span>Platform architecture</span>
-            <h3>White-Label E-Commerce</h3>
-            <p>A multi-tenant modular monolith with tenant isolation, extensible payments, inventory reservations, and RBAC.</p>
-            <ul>
-              <li>Java 21</li>
-              <li>Redis</li>
-              <li>Flyway</li>
-              <li>Security</li>
-            </ul>
-          </article>
-          <article>
-            <span>Enterprise integration</span>
-            <h3>Secure Banking Connectors</h3>
-            <p>REST and SOAP integrations using AES, RSA-OAEP, certificates, keystores, and robust data mapping.</p>
-            <ul>
-              <li>SOAP</li>
-              <li>Encryption</li>
-              <li>Oracle</li>
-              <li>JAX-WS</li>
-            </ul>
-          </article>
+        <div class="project-slider" data-slider>
+          <div class="project-track" tabindex="0" aria-label="Selected projects, scroll sideways">
+            <article class="project-card">
+              <img src="./img/social-media-platform.svg" alt="Architecture diagram: Social Media Platform" width="600" height="320" loading="lazy" decoding="async">
+              <div class="project-body">
+                <span>Microservices · Open source</span>
+                <h3>Social Media Platform</h3>
+                <p>Six Spring Boot services behind an API gateway — auth, users, posts, feed and notifications — with JWT (RSA) security, fan-out-on-write feeds and Kafka events. React + TypeScript frontend.</p>
+                <ul><li>Spring Boot 3</li><li>Kafka</li><li>Redis</li><li>PostgreSQL</li><li>JWT</li></ul>
+                <a class="repo-link" href="https://github.com/ahmadkisswani/social-media-platform" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+              </div>
+            </article>
+            <article class="project-card">
+              <img src="./img/visa-direct.svg" alt="Architecture diagram: Visa Direct Payout Integration" width="600" height="320" loading="lazy" decoding="async">
+              <div class="project-body">
+                <span>FinTech integration</span>
+                <h3>Visa Direct Payout Integration</h3>
+                <p>Validation, payouts, FX, balance, and webhook APIs secured with mutual TLS and message-level encryption.</p>
+                <ul><li>Java</li><li>REST APIs</li><li>mTLS</li><li>Webhooks</li></ul>
+              </div>
+            </article>
+            <article class="project-card">
+              <img src="./img/event-driven-commerce.svg" alt="Architecture diagram: Event-Driven Commerce" width="600" height="320" loading="lazy" decoding="async">
+              <div class="project-body">
+                <span>Distributed systems</span>
+                <h3>Event-Driven Commerce</h3>
+                <p>Order, payment, inventory and notification services connected through Kafka events, with retryable topics and a real-time dashboard.</p>
+                <ul><li>Spring Boot</li><li>Kafka</li><li>Docker</li><li>PostgreSQL</li></ul>
+                <a class="repo-link" href="https://github.com/ahmadkisswani/microservices-example" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+              </div>
+            </article>
+            <article class="project-card">
+              <img src="./img/white-label.svg" alt="Architecture diagram: White-Label E-Commerce" width="600" height="320" loading="lazy" decoding="async">
+              <div class="project-body">
+                <span>Platform architecture</span>
+                <h3>White-Label E-Commerce</h3>
+                <p>A multi-tenant modular monolith with tenant isolation, extensible payments, inventory reservations, and RBAC.</p>
+                <ul><li>Java 21</li><li>Redis</li><li>Flyway</li><li>Security</li></ul>
+              </div>
+            </article>
+            <article class="project-card">
+              <img src="./img/banking-connectors.svg" alt="Architecture diagram: Secure Banking Connectors" width="600" height="320" loading="lazy" decoding="async">
+              <div class="project-body">
+                <span>Enterprise integration</span>
+                <h3>Secure Banking Connectors</h3>
+                <p>REST and SOAP integrations using AES, RSA-OAEP, certificates, keystores, and robust data mapping.</p>
+                <ul><li>SOAP</li><li>Encryption</li><li>Oracle</li><li>JAX-WS</li></ul>
+              </div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <small>Diagrams are simplified architecture sketches.</small>
+            <button type="button" data-dir="-1" aria-label="Previous project">←</button>
+            <button type="button" data-dir="1" aria-label="Next project">→</button>
+          </div>
         </div>
       </section>
 
